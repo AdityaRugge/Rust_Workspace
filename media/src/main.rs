@@ -1,11 +1,10 @@
 #[derive(Debug)]
 
-enum Media{
-    Book{title: String, author: String, pages: u32},
-    Movie{title: String, director: String, duration: u32},
-    Audiobook{title: String, author: String, duration: u32},
-    podcast{episodes: u32},
-
+enum Media {
+    Book { title: String, author: String, pages: u32 },
+    Movie { title: String, director: String, duration: u32 },
+    Audiobook { title: String, author: String, duration: u32 },
+    Podcast { episodes: u32 },
 }
 
 impl Media {
@@ -47,6 +46,15 @@ struct Catalog {
             println!("{}", item.description());
         }
     }
+
+    fn get_by_index(&self, index: usize) -> Option<&Media> {
+        self.items.get(index)
+    }
+}
+
+enum MighHave<'a> {
+    thereisValue(&'a Media),
+    thereisNoValue,
 }
 
 // // fn print_media(media: Media) {
@@ -79,8 +87,15 @@ fn main() {
     catalog.add_item(Media::podcast { episodes: 10 });
 
     catalog.list_items();
-    println!("Catalog: {:?}", catalog);
 
+    /* get item by index */
+    let items = catalog.get_by_index(1);
+
+    item.unwrap_or_else(|| {
+        println!("No item found at index 1");
+    });
+
+    // println!("Catalog: {:?}", catalog);
     
     // println!("{} \n", audiobook.description());
     // println!("{} \n", book.description());

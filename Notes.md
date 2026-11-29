@@ -102,3 +102,65 @@ fn describe_number(num: Option<i32>) {
         println!("Matched with if let: {value}");
     }
 }
+
+# Handling `Option` Values in Rust: `match` vs. Panicking Methods
+
+When working with methods that return an `Option<T>`—such as looking up an item by index—you need to safely handle both the presence (`Some`) and absence (`None`) of a value.
+
+## Using `match` (Recommended)
+
+Using a `match` expression is the safest and most idiomatic way to check whether an `Option` contains `Some` value or `None`. It forces you to explicitly handle both outcomes, preventing unexpected runtime crashes.
+
+```rust
+match catalog.get_by_index(9999) {
+    Some(value) => {
+        println!("Item: {:#?}", value);
+    }
+    None => {
+        println!("No value here!");
+    }
+}
+```
+
+### Why `match` is Ideal
+* **Exhaustive checking:** The Rust compiler guarantees that both `Some` and `None` cases are handled.
+* **No panics:** Missing values are handled gracefully instead of crashing the program.
+* **Clear control flow:** Each branch can execute distinct logic cleanly.
+
+---
+
+## Compact Alternatives (Use with Caution)
+
+Rust provides shorter methods to extract values from an `Option`, such as `.unwrap()` and `.expect()`. While these make your code more compact, they carry a major downside: **your program will panic and crash if the value is `None`.**
+
+### 1. `.unwrap()`
+Extracts the inner value if it is `Some`, or panics with a generic error message if it is `None`.
+
+```rust
+// Crashes the program if index 9999 does not exist
+let value = catalog.get_by_index(9999).unwrap();
+println!("Item: {:#?}", value);
+```
+
+### 2. `.expect()`
+Works just like `.unwrap()`, but lets you provide a custom panic message for easier debugging.
+
+```rust
+// Crashes with your custom message if index 9999 does not exist
+let value = catalog.get_by_index(9999).expect("Catalog item at index 9999 should exist");
+println!("Item: {:#?}", value);
+```
+
+---
+
+## Safer Compact Alternatives
+
+If you want concise code without risking a crash, consider these safe alternatives:
+
+* **`if let`:** Great when you only care about the `Some` case.
+  ```rust
+  if let Some(value) = catalog.get_by_index(9999) {
+      println!("Item: {:#?}", value);
+  }
+  ```
+* **`.unwrap_or()` / `.unwrap_or_default()`:** Provides a fallback value when the result is `None`.
