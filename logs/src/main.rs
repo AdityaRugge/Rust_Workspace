@@ -6,13 +6,15 @@ a String is an owned, mutable string,
 while a &str is an immutable string slice. */
 
 fn string_test(a: String, b: &String, c: &str) { 
-
+    println!("a: {}", a);
+    println!("b: {}", b);  
+    println!("c: {}", c);
 }
 
 fn main() {
     string_test(
-        String::from("red"),
-        &String::from("green"),
-        &String::from("blue")   
+    "red".to_string(),  // Convert &str to String
+    &String::from("green"), // Create a String and pass a reference to it
+    "blue"   // Pass a string slice directly
     );
 }
