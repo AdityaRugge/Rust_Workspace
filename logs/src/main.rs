@@ -1,8 +1,13 @@
 use std::fs;
 
+fn string_test(a: String, b: &String, c: &str) {
+
+}
+
 fn main() {
-    match fs::read_to_string("../logs.txt") {
-        Ok(contents) => println!("File contents: {}", contents),
-        Err(e) => eprintln!("Error reading file: {}", e),
-    }
+    string_test(
+        String::from("red"),
+        &String::from("green"),
+        &String::from("blue")   
+    );
 }
