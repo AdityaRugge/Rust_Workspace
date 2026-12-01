@@ -1,16 +1,15 @@
-fn print_colors(colors: &[String]) {
-   println!("Colors: {:?}", colors);
-    
-}
+
+fn shorten_colors(colors: &mut Vec<String>) {
+   colors.iter_mut().for_each(|color| color.truncate(1));
+}                                   
 
 fn main() {
-    let colors = vec![
+    let mut colors = vec![
         String::from("red"),
         String::from("green"),
         String::from("blue")
     ];
 
-    //vector slicing
-    print_colors(&colors[1..3]);
-    
+    shorten_colors(&mut colors);
+    println!("Shortened colors: {:#?}", colors);
 }
