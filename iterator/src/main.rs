@@ -1,6 +1,6 @@
 fn print_colors(colors: Vec<String>) {
     for color in colors.iter() {
-        println!("{}", color);
+        println!("{:#?}", color);
     }
 }
 
