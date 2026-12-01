@@ -2,7 +2,7 @@ fn print_colors(colors: Vec<String>) {
     // for color in colors.iter() {
     //     println!("{:#?}", color);
     // }
-    colors.iter().for_each(|color| println!("{:#?}", color));
+    colors.iter().for_each(|color| println!("{:#?}, {:#?}", color, color));
 }
 
 fn main() {
