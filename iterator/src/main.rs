@@ -1,6 +1,9 @@
-// This function takes a mutable reference to a vector of strings and returns a new vector containing the uppercase versions of the strings in the original vector.
-fn move_colors(vec_a: Vec<String>, vec_b: &mut Vec<String>) {
-    vec_a.into_iter().for_each(|color| vec_b.push(color));
+//
+fn explode_colors(colors: &[String]) -> Vec<Vec<String>> {
+    colors
+    .iter()
+    .map(|color| color.chars().map(|c| c.to_string()).collect())
+    .collect()
 }
 
 fn main() {
@@ -10,7 +13,6 @@ fn main() {
         String::from("blue")
     ];
 
-    let mut new_colors = Vec::new();
-    move_colors(colors, &mut new_colors);
-    println!("New colors: {:#?}", new_colors);
+    let exploded_colors = explode_colors(&colors);
+    println!("{:#?}", exploded_colors);
 }
