@@ -1,9 +1,5 @@
-//
-fn explode_colors(colors: &[String]) -> Vec<Vec<String>> {
-    colors
-    .iter()
-    .map(|color| color.chars().map(|c| c.to_string()).collect())
-    .collect()
+fn find_color(colors: &[String], color: &str) -> Option<usize> {
+    colors.iter().position(|c| c == color)
 }
 
 fn main() {
@@ -13,6 +9,6 @@ fn main() {
         String::from("blue")
     ];
 
-    let exploded_colors = explode_colors(&colors);
-    println!("{:#?}", exploded_colors);
+    let color_index = find_color(&colors, "green");
+    println!("Index of 'green': {:?}", color_index);
 }
