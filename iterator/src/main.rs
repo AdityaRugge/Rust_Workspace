@@ -1,21 +1,25 @@
-fn find_color(colors: &[String], color: &str) -> Option<usize> {
-    colors
-    .iter()
-    .find_position(|c| c.contains(color))
-    .map_or(
-        String::from(fallback_color(color)),
-        |c1|c1.to.string()
-    )
-    
+#[derive(Debug)]
+struct Account {
+    balance: i32
 }
 
 fn main() {
-    let colors = vec![
-        String::from("red"),
-        String::from("green"),
-        String::from("blue")
+    let accounts: Vec<Account> = vec![
+        Account { balance: 0 },
+        Account { balance: 10 },
+        Account { balance: -15 },
+        Account { balance: 27 },
+        Account { balance: -3 }
     ];
-
-    let color_index = find_color(&colors, "green");
-    println!("Index of 'green': {:?}", color_index);
+    
+    // TODO: Add in a call to the 'filter' iterator adaptor.
+    // Find accounts that have a balance less than 0.
+    // You can find documentation on 'filter' here:
+    // https://doc.rust-lang.org/std/iter/trait.Iterator.html#method.filter
+    let negative_accounts = accounts
+        .iter()
+        .filter(|account| account.balance < 0)
+        .collect::<Vec<_>>();
+        
+    println!("Accounts with negative balance: {:#?}", negative_accounts);
 }
