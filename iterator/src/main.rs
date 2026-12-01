@@ -1,8 +1,6 @@
-fn print_colors(colors: Vec<String>) {
-    // for color in colors.iter() {
-    //     println!("{:#?}", color);
-    // }
-    colors.iter().for_each(|color| println!("{:#?}, {:#?}", color, color));
+fn print_colors(colors: &[String]) {
+   println!("Colors: {:?}", colors);
+    
 }
 
 fn main() {
@@ -13,6 +11,6 @@ fn main() {
     ];
 
     //let mut colors_iter = colors.iter();
-    print_colors(colors);
+    print_colors(&colors[1..3]);
     
 }
