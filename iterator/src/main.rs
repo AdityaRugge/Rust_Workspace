@@ -1,6 +1,6 @@
-
+// This function takes a mutable reference to a vector of strings and truncates each string to its first two characters.
 fn shorten_colors(colors: &mut Vec<String>) {
-   colors.iter_mut().for_each(|color| color.truncate(1));
+   colors.iter_mut().for_each(|color| color.truncate(2));
 }                                   
 
 fn main() {
@@ -9,7 +9,7 @@ fn main() {
         String::from("green"),
         String::from("blue")
     ];
-
+// Call the function to shorten the colors
     shorten_colors(&mut colors);
     println!("Shortened colors: {:#?}", colors);
 }
