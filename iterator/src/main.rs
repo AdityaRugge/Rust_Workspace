@@ -1,18 +1,16 @@
-   // Function to shorten the colors in the given slice                              
-fn to_uppercase(colors: &mut [String]) ->Vec<String> {
-    colors
-        .iter_mut()
-        .map(|color| color.to_uppercase())
-        .collect()
+// This function takes a mutable reference to a vector of strings and returns a new vector containing the uppercase versions of the strings in the original vector.
+fn move_colors(vec_a: Vec<String>, vec_b: &mut Vec<String>) {
+    vec_a.into_iter().for_each(|color| vec_b.push(color));
 }
 
 fn main() {
-    let mut colors = vec![
+    let colors = vec![
         String::from("red"),
         String::from("green"),
         String::from("blue")
     ];
 
-    let uppercased_colors = to_uppercase(&mut colors);
-    println!("Uppercased colors: {:#?}", uppercased_colors);
+    let mut new_colors = Vec::new();
+    move_colors(colors, &mut new_colors);
+    println!("New colors: {:#?}", new_colors);
 }
