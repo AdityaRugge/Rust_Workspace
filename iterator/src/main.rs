@@ -10,7 +10,7 @@ fn main() {
         String::from("blue")
     ];
 
-    //let mut colors_iter = colors.iter();
+    //vector slicing
     print_colors(&colors[1..3]);
     
 }
